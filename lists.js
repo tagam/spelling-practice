@@ -9,6 +9,82 @@
    ガチャの カードは cards.js（しゅうを またいで あつめる カードダス） */
 var SPELL_LISTS = [
   {
+    id: "2026-12-11",
+    name: "12/11（きん）の テスト",
+    lower: true,
+    setSize: 15,
+    stampDays: 4,  /* れんしゅうする ひの かず（スタンプの かず）。そろうと ガチャけん 3まい */
+    /* もんだいの じゅんばん（スプレッドシートの ひょうと おなじ）。なければ groups の じゅんばん */
+    order: ["football", "spring", "cloudy", "yesterday", "last year", "clock face", "short hand", "long hand",
+            "hour hand", "minute hand", "digital clock", "indoor games", "craft", "monsoon", "between"],
+    groups: [
+      {
+        title: "🕰️ とけいの ことば",
+        words: [
+          {w:"clock face", m:"とけいの もじばん 🕰️（すうじが ならんで いる ところ）"},
+          {w:"short hand", m:"みじかい はり ⏰（なんじかを さす はり）"},
+          {w:"long hand", m:"ながい はり ⏰（なんぷんかを さす はり）"},
+          {w:"hour hand", m:"じを さす はり 🕐（みじかい はりの こと）"},
+          {w:"minute hand", m:"ふんを さす はり ⏱️（ながい はりの こと）"},
+          {w:"digital clock", m:"デジタルどけい 📟（すうじで じかんが でる とけい）"}
+        ],
+        hint: [
+          "とけいの hand は『て』じゃなくて『はり』のこと",
+          "short hand = hour hand、long hand = minute hand"
+        ],
+        examples: [
+          {en:"The short hand is the hour hand.", ja:"みじかい はりは じを さす はりだよ（short hand・hour hand）"},
+          {en:"The long hand is the minute hand.", ja:"ながい はりは ふんを さす はりだよ（long hand・minute hand）"},
+          {en:"A digital clock has no clock face.", ja:"デジタルどけいには もじばんが ないよ（digital clock・clock face）"}
+        ]
+      },
+      {
+        title: "🌸 きせつと てんき",
+        words: [
+          {w:"spring", m:"はる 🌸（はなが さく きせつ）"},
+          {w:"monsoon", m:"あめの きせつ 🌧️（あめが たくさん ふる きせつ）"},
+          {w:"cloudy", m:"くもりの ☁️（くもが いっぱい）"}
+        ],
+        examples: [
+          {en:"Flowers bloom in spring.", ja:"はるには はなが さくよ（spring）"},
+          {en:"In the monsoon, it is cloudy and rainy.", ja:"あめの きせつは くもりで あめが おおいよ（monsoon・cloudy）"}
+        ]
+      },
+      {
+        title: "📅 いつの ことば",
+        words: [
+          {w:"yesterday", m:"きのう 📅（きょうの まえの ひ）"},
+          {w:"last year", m:"きょねん 🗓️（ことしの まえの とし）"}
+        ],
+        examples: [
+          {en:"I went to the park yesterday.", ja:"きのう こうえんに いったよ（yesterday）"},
+          {en:"I was five last year.", ja:"きょねんは 5さいだったよ（last year）"}
+        ]
+      },
+      {
+        title: "⚽ あそびの ことば",
+        words: [
+          {w:"football", m:"サッカー ⚽（ボールを けって あそぶ スポーツ）"},
+          {w:"indoor games", m:"へやの なかの あそび 🎲（いえの なかで する ゲーム）"},
+          {w:"craft", m:"こうさく ✂️（かみなどで ものを つくる こと）"}
+        ],
+        examples: [
+          {en:"I play football outside.", ja:"そとで サッカーを するよ（football）"},
+          {en:"On rainy days, we play indoor games and do craft.", ja:"あめの ひは へやで あそんだり こうさくを したり するよ（indoor games・craft）"}
+        ]
+      },
+      {
+        title: "⭐ そのほかの ことば",
+        words: [
+          {w:"between", m:"あいだ ↔️（〜と 〜の あいだ）"}
+        ],
+        examples: [
+          {en:"I sit between Mom and Dad.", ja:"ママと パパの あいだに すわるよ（between）"}
+        ]
+      }
+    ]
+  },
+  {
     id: "2026-12-04",
     name: "12/4（きん）の テスト",
     lower: true,
