@@ -9,11 +9,11 @@
    ガチャの カードは cards.js（しゅうを またいで あつめる カードダス） */
 var SPELL_LISTS = [
   {
-    id: "2026-12-11",
-    name: "12/11（きん）の テスト",
+    id: "2026-12-10",
+    name: "12/10（もく）の テスト",
     lower: true,
     setSize: 15,
-    stampDays: 4,  /* れんしゅうする ひの かず（スタンプの かず）。そろうと ガチャけん 3まい */
+    stampDays: 3,  /* テストが もくようびなので げつ〜すいの 3にち。そろうと ガチャけん 3まい */
     /* もんだいの じゅんばん（スプレッドシートの ひょうと おなじ）。なければ groups の じゅんばん */
     order: ["football", "spring", "cloudy", "yesterday", "last year", "clock face", "short hand", "long hand",
             "hour hand", "minute hand", "digital clock", "indoor games", "craft", "monsoon", "between"],
