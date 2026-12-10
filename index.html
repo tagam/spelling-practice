@@ -693,8 +693,31 @@
     return Math.min(n, list.stampDays || 0);
   }
   function stampsComplete(){ return !!list.stampDays && stampCount() >= list.stampDays; }
+  /* スタンプ コンプリートの ガチャけんを もう わたしたか（リストごと） */
+  var stampBonus = {};
+  try {
+    var sbn = JSON.parse(localStorage.getItem("spell_stamp_bonus") || "{}");
+    if (sbn && typeof sbn === "object") stampBonus = sbn;
+  } catch (e) {}
+  function giveStampBonus(){
+    for (var b = 0; b < STAMP_BONUS; b++) tickets.push(1);
+    stampBonus[list.id] = true;
+    try { localStorage.setItem("spell_stamp_bonus", JSON.stringify(stampBonus)); } catch (e) {}
+    saveGacha();
+  }
+  /* リストの id を かえた ときは、まえの id の スタンプを ひきつぐ（oldIds） */
+  function carryOldStamps(){
+    if (!list.oldIds) return;
+    var L = daily[list.id] || (daily[list.id] = {});
+    list.oldIds.forEach(function(old){
+      var O = daily[old] || {};
+      for (var k in O) { if (O[k] && O[k].done && !(L[k] && L[k].done)) L[k] = O[k]; }
+    });
+    saveDaily();
+  }
   function useList(id){
     list = listById(id) || LISTS[0];
+    carryOldStamps();
     words = list.groups ? [].concat.apply([], list.groups.map(function(g){ return g.words; })) : list.words.slice();
     var seen = {};
     words = words.filter(function(x){ var k = norm(x.w); if (seen[k]) return false; seen[k] = true; return true; });
@@ -894,6 +917,11 @@
     goal.appendChild(gm); goal.appendChild(document.createTextNode("テスト"));
     box.appendChild(goal);
     msg.textContent = stampsComplete() ? "🎉 スタンプ コンプリート！" : "スタンプ あと " + (list.stampDays - n) + "こで ガチャけん " + STAMP_BONUS + "まい プレゼント！";
+    /* スタンプは そろって いるのに ガチャけんを まだ わたして いない とき（いまの リストだけ）、ここで わたす */
+    if (list === LISTS[0] && stampsComplete() && PACKS.length && !stampBonus[list.id]) {
+      giveStampBonus();
+      msg.textContent = "🎉 スタンプ コンプリート！ ガチャけんを " + STAMP_BONUS + "まい もらったよ";
+    }
     var rec = dayRec();
     if (rec.run && !rec.done && !weakWords().length) { rec.done = true; saveDaily(); }
     if (!rec.run) bt.textContent = "▶ きょうの れんしゅう（" + words.length + "もん）";
@@ -1159,8 +1187,8 @@
         var wasComplete = stampsComplete();
         rec.done = true;
         stampMsg.textContent = "🌸 きょうの スタンプ ゲット！（" + stampCount() + " / " + list.stampDays + "）";
-        if (!wasComplete && stampsComplete() && PACKS.length) {
-          for (var b = 0; b < STAMP_BONUS; b++) tickets.push(1); /* スタンプ コンプリートの ごほうび */
+        if (!wasComplete && stampsComplete() && PACKS.length && !stampBonus[list.id]) {
+          giveStampBonus(); /* スタンプ コンプリートの ごほうび */
           stampMsg.textContent = "🎉 スタンプ コンプリート！ ガチャけんを " + STAMP_BONUS + "まい もらったよ";
         }
         stampMsg.classList.remove("hidden");
